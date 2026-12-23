@@ -3,6 +3,9 @@ package dev.robott11.deathlocator.mixin;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
+
+import dev.robott11.deathlocator.DeathMessageModifier;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -11,17 +14,6 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class ServerPlayerMixin {
     @ModifyVariable(method = "die", at = @At("STORE"), ordinal = 0)
     private Component modifyDeathMessage(Component originalMessage) {
-        ServerPlayer thisObject = (ServerPlayer)(Object)this;
-        Vec3 playerPos = thisObject.position();
-
-        return Component.literal(
-                String.format(
-                        "%s [%.0f %.0f %.0f]",
-                        originalMessage.getString(),
-                        playerPos.x,
-                        playerPos.y,
-                        playerPos.z
-                )
-        );
+        return DeathMessageModifier.getDeathMessage((ServerPlayer)(Object)this, originalMessage);
     }
 }
