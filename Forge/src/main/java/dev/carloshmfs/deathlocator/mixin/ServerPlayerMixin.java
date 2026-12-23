@@ -16,7 +16,7 @@ public class ServerPlayerMixin {
 
         return Component.literal(
                 String.format(
-                        "%s at %.0f %.0f %.0f",
+                        "%s [%.0f %.0f %.0f]",
                         originalMessage.getString(),
                         playerPos.x,
                         playerPos.y,
