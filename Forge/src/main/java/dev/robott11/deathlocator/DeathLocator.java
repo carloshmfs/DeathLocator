@@ -1,4 +1,4 @@
-package dev.carloshmfs.deathlocator;
+package dev.robott11.deathlocator;
 
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;

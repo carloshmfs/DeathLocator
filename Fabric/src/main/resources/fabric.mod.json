@@ -19,7 +19,7 @@
     "environment": "*",
     "entrypoints": {
       "main": [
-        "dev.carloshmfs.deathlocator.DeathLocator"
+        "dev.robott11.deathlocator.DeathLocator"
       ]
     },
     "mixins": [

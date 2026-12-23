@@ -1,4 +1,4 @@
-package dev.carloshmfs.deathlocator;
+package dev.robott11.deathlocator;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

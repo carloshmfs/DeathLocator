@@ -1,4 +1,4 @@
-package dev.carloshmfs.deathlocator.mixin;
+package dev.robott11.deathlocator.mixin;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,13 +15,13 @@ public class ServerPlayerMixin {
         Vec3 playerPos = thisObject.position();
 
         return Component.literal(
-                String.format(
-                        "%s [%.0f %.0f %.0f]",
-                        originalMessage.getString(),
-                        playerPos.x,
-                        playerPos.y,
-                        playerPos.z
-                )
+            String.format(
+                "%s [%.0f %.0f %.0f]",
+                originalMessage.getString(),
+                playerPos.x,
+                playerPos.y,
+                playerPos.z
+            )
         );
     }
 }

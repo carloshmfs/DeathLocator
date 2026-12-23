@@ -1,4 +1,4 @@
-package dev.carloshmfs.deathlocator;
+package dev.robott11.deathlocator;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.world.level.gameevent.GameEvent;
