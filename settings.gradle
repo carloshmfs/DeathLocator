@@ -16,5 +16,20 @@ pluginManagement {
     }
 }
 
+plugins {
+    id("dev.kikugie.stonecutter").version "0.10"
+}
+
+stonecutter {
+    // Enable Groovy DSL, as Stonecutter uses Kotlin by default
+    kotlinController = false
+    centralScript = "build.gradle"
+
+    // Configuration goes here
+    create(getRootProject()) {
+        versions '1.19.2', '1.19.4', '1.20.1'
+    }
+}
+
 rootProject.name = 'DeathLocator'
 include("common", "fabric", "forge")
