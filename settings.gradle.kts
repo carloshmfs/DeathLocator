@@ -24,7 +24,7 @@ stonecutter {
         // The `legacyforge` plugin stops at 1.20.1, newer versions need another loader branch (e.g. NeoForge)
         branch("forge") { versions("1.20.1") }
 
-        vcsVersion = "1.20.1"
+        vcsVersion = "1.21.4"
     }
 }
 
