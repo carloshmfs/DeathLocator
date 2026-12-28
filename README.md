@@ -63,3 +63,11 @@ set active version → code → test → reset back to vcs → commit
 ```
 
 > Try to keep the VCS version always as the latest mc version that the project supports.
+
+### References
+
+* https://stonecutter.kikugie.dev/wiki/v2/reference/
+* https://docs.fabricmc.net/develop/
+* https://wiki.fabricmc.net/tutorial:mixin_introduction
+* https://github.com/SpongePowered/Mixin/wiki
+* https://docs.minecraftforge.net
