@@ -1,16 +1,54 @@
 # Death Locator
 
-<hr>
-
-**Death Locator** is a server side only mod that shows your cordinates at death messages when you die.
+**Death Locator** is a server plugin that shows your cordinates at death messages when you die.
  
 <img src="img/preview.png">
 
 > Works with vanilla clients.
 
-# Installation
-
-<hr>
+## Installation
 
 - Go to [Releases](https://github.com/carloshmfs/DeathLocator/releases) and download version and target you need
 - Move the `.jar` file in the server `./mods` folder
+
+## Building
+
+The project uses Stonecutter for managing the multi versions differences across multiple different loaders.
+
+For compiling and building for all for every version and loader run:
+```sh
+./gradlew build
+```
+## Development
+
+Stonecutter works with an active project, or version, and a VCS version. The active project is what you're currently
+working on, your local project changes, and the VCS is what it is saved to the version source control (eg. git).
+
+This will change the conditions and rewrites made by stonecutter, locally.
+
+So for changing the active project run:
+```sh
+# for example, changing to 1.21.4
+./gradlew "Set active project to 1.21.4"
+```
+
+And then reseting to the VCS version with:
+```sh
+./gradlew "Reset active project"
+```
+
+The available versions/projects, are seted up on ```stonecutter.gradle.kts``` and the VCS on ```settings.gradle.kts```.
+
+There's also a task for running the preprocessor for checking errors that can be run with:
+```sh
+./gradlew "Refresh active project"
+```
+
+### Mind Note
+
+For contributing and developing, follow the flow below:
+```
+set active version → code → test → reset back to vcs → commit
+```
+
+> Try to keep the VCS version always as the latest mc version that the project supports.
