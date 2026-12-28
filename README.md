@@ -19,6 +19,17 @@ For compiling and building for all for every version and loader run:
 ```sh
 ./gradlew build
 ```
+
+For building individual loaders, aka. nodes, use:
+```sh
+# 1.20.1 version as example
+# for building forge
+./gradlew :forge:1.20.1:build
+
+# for building fabric
+./gradlew :fabric:1.20.1:build
+```
+
 ## Development
 
 Stonecutter works with an active project, or version, and a VCS version. The active project is what you're currently
