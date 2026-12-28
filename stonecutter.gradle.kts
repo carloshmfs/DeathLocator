@@ -1,4 +1,4 @@
-stonecutter active "1.20.1"
+stonecutter active "1.21.4"
 
 // Applied to every version of common, fabric and forge
 stonecutter parameters {
