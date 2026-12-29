@@ -19,9 +19,9 @@ stonecutter {
     create(rootProject) {
         // Every branch is a folder with its own `src/` and `build.gradle.kts`.
         // `common` needs every version that is used by at least one loader.
-        branch("common") { versions("1.20.1", "1.21.1", "1.21.4") }
-        branch("fabric") { versions("1.20.1", "1.21.1", "1.21.4") }
-        branch("forge") { versions("1.20.1", "1.21.1", "1.21.4") }
+        branch("common") { versions("1.19.2", "1.19.4", "1.20.1", "1.21.1", "1.21.4") }
+        branch("fabric") { versions("1.19.2", "1.19.4", "1.20.1", "1.21.1", "1.21.4") }
+        branch("forge") { versions("1.19.2", "1.19.4", "1.20.1", "1.21.1", "1.21.4") }
 
         vcsVersion = "1.21.4"
     }
