@@ -4,9 +4,9 @@
     "package": "dev.robott11.deathlocator.mixin",
     "compatibilityLevel": "JAVA_17",
     "mixins": [
+        "ServerPlayerMixin"
     ],
     "server": [
-      "ServerPlayerMixin"
     ],
     "injectors": {
       "defaultRequire": 1
