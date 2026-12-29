@@ -1,6 +1,6 @@
 modLoader="lowcodefml"
 loaderVersion="[43,)"
-license="GLP-3.0"
+license="GPL-3.0"
 
 [[mods]]
 modId="deathlocator"
