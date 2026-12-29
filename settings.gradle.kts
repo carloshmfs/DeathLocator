@@ -27,4 +27,4 @@ stonecutter {
     }
 }
 
-rootProject.name = "death-locator"
+rootProject.name = "deathlocator"
