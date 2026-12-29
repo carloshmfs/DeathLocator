@@ -1,13 +1,12 @@
-import dev.kikugie.stonecutter.controller.task.StonecutterTaskMutexService
-
 plugins {
-    id("net.neoforged.moddev.legacyforge") version "2.0.151"
+    id("java")
+    id("net.minecraftforge.gradle") version "7.0.42"
+    id("net.minecraftforge.renamer") version "1.2.0"
     id("maven-publish")
 }
 
 val modId = sc.properties["mod.id"]
 
-// The same Minecraft version of common, its code and resources are compiled into this loader's jar
 val common = sc.node.sibling("common")!!.project
 evaluationDependsOn(common.path)
 val commonMain = common.extensions.getByType<SourceSetContainer>()["main"]
@@ -16,48 +15,50 @@ tasks.compileJava { source(commonMain.java) }
 tasks.named<Jar>("sourcesJar") { from(commonMain.allSource) }
 tasks.javadoc { source(commonMain.java) }
 
-legacyForge {
-    version = "${sc.current.version}-${sc.properties["deps.forge"]}"
+minecraft {
+    mappings("official", sc.current.version)
 
     runs {
         configureEach {
-            gameDirectory = file("../../run") // forge/run, shared between all versions
+            workingDir.set(file("../../run"))
+            args("-mixin.config=$modId.mixins.json")
         }
-        register("client") {
-            client()
-        }
-        register("server") {
-            server()
-            programArgument("--nogui")
-        }
-    }
-
-    mods {
-        register(modId) {
-            sourceSet(sourceSets.main.get())
-        }
+        register("client")
+        register("server") { args("--nogui") }
     }
 }
 
+repositories {
+    minecraft.mavenizer(this)
+    maven(fg.forgeMaven)
+    maven(fg.minecraftLibsMaven)
+    mavenCentral()
+}
+
 dependencies {
+    implementation(minecraft.dependency("net.minecraftforge:forge:${sc.current.version}-${sc.properties["deps.forge"]}"))
     compileOnly(common)
     annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
 }
 
-mixin {
-    add(sourceSets.main.get(), "$modId.refmap.json")
+renamer.mappings.from(minecraft.dependency.toSrgFile)
+
+renamer.enableMixinRefmaps {
     config("$modId.mixins.json")
+    refMap = "$modId.refmap.json"
 }
 
-// Forge only loads mixins that are listed in the jar manifest.
 tasks.jar {
+    archiveClassifier = "unobfuscated"
     manifest.attributes("MixinConfigs" to "$modId.mixins.json")
 }
 
-tasks.named("createMinecraftArtifacts") {
-    dependsOn("stonecutterGenerate")
-    usesService(StonecutterTaskMutexService.create(gradle, name))
+renamer.classes(tasks.jar) {
+    archiveClassifier = ""
+    mappings(renamer.mixin.generatedMappings)
 }
+
+tasks.assemble { dependsOn("renameJar") }
 
 tasks.processResources {
     from(commonMain.resources)
@@ -71,7 +72,7 @@ publishing {
     publications.register<MavenPublication>("mavenJava") {
         groupId = sc.properties["mod.group"]
         artifactId = base.archivesName.get()
-        artifact(tasks.named("reobfJar"))
+        artifact(tasks.named("renameJar"))
     }
     repositories {
         System.getenv("local_maven")?.let { maven("file://$it") }

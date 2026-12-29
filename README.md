@@ -71,3 +71,4 @@ set active version → code → test → reset back to vcs → commit
 * https://wiki.fabricmc.net/tutorial:mixin_introduction
 * https://github.com/SpongePowered/Mixin/wiki
 * https://docs.minecraftforge.net
+* https://github.com/neoforged/ModDevGradle/blob/main/LEGACY.md
