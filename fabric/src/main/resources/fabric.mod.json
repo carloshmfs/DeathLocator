@@ -2,7 +2,6 @@
     "schemaVersion": 1,
     "id": "modid",
     "version": "${version}",
-  
     "name": "DeathLocator",
     "description": "A mod that shows your position on death chat messages.",
     "authors": [
@@ -12,20 +11,12 @@
       "homepage": "https://fabricmc.net/",
       "sources": "https://github.com/carloshmfs/DeathLocator"
     },
-  
     "license": "GPL-3.0",
     "icon": "assets/modid/icon.png",
-  
     "environment": "*",
-    "entrypoints": {
-      "main": [
-        "dev.robott11.deathlocator.DeathLocator"
-      ]
-    },
     "mixins": [
       "deathlocator.mixins.json"
     ],
-  
     "depends": {
       "fabricloader": ">=0.16",
       "fabric": "*",
