@@ -21,8 +21,7 @@ stonecutter {
         // `common` needs every version that is used by at least one loader.
         branch("common") { versions("1.20.1", "1.21.1", "1.21.4") }
         branch("fabric") { versions("1.20.1", "1.21.1", "1.21.4") }
-        // The `legacyforge` plugin stops at 1.20.1, newer versions need another loader branch (e.g. NeoForge)
-        branch("forge") { versions("1.20.1") }
+        branch("forge") { versions("1.20.1", "1.21.1", "1.21.4") }
 
         vcsVersion = "1.21.4"
     }

@@ -23,3 +23,9 @@ deps.fabric_api = "0.119.4+1.21.4"
 # Forge
 [forge."1.20.1"]
 deps.forge = "47.3.3"
+
+[forge."1.21.1"]
+deps.forge = "52.1.20"
+
+[forge."1.21.4"]
+deps.forge = "54.1.22"
